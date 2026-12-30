@@ -7,7 +7,7 @@ internal static class ModInfo
 {
   internal const string Guid = "me.pocke.kirakira-godly";
   internal const string Name = "Kirakira Godly";
-  internal const string Version = "1.0.0";
+  internal const string Version = "1.0.1";
 }
 
 [BepInPlugin(ModInfo.Guid, ModInfo.Name, ModInfo.Version)]
