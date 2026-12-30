@@ -27,6 +27,24 @@ public static class GodlyFurnitureSparklePatch
     RefreshSparkle(renderer);
   }
 
+  // c_unique is made for charas, which are normally not installed, so its onlyInstalled has to be false and TCExtra.OnDraw
+  // evaluates UseExtra for held furniture too. These getters read owner.Cell, but the pos of a held thing can be
+  // outside the map.
+  [HarmonyPrefix]
+  [HarmonyPatch(typeof(TraitTorch), nameof(TraitTorch.UseExtra), MethodType.Getter)]
+  [HarmonyPatch(typeof(TraitWindow), nameof(TraitWindow.UseExtra), MethodType.Getter)]
+  public static bool Trait_UseExtra_Prefix(Trait __instance, ref bool __result)
+  {
+    var owner = __instance.owner;
+    if (owner.ExistsOnMap || !owner.isThing || !IsGodly(owner.Thing))
+    {
+      return true;
+    }
+
+    __result = __instance is TraitWindow || owner.isOn;
+    return false;
+  }
+
   private static void RefreshSparkle(CardRenderer renderer)
   {
     if (!renderer.owner.isThing)
